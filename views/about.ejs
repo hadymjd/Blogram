@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <%- include("partials/header") %>
+
+<main class="container">
+    <section class="about-section">
+        <h1>About Blogram</h1>
+        <p>Blogram is a minimalist blogging platform designed for creators who want to focus on their words. Built as a hands-on project to master <strong>Node.js</strong> and <strong>Express</strong>.</p>
+        
+        <h3>Our Story</h3>
+        <p>I started this project to explore how data flows between a server and a client using EJS templates. While this version uses temporary memory to store posts, it represents the foundation of a full-scale application.</p>
+        
+        <div class="tech-stack">
+            <h4>Built With:</h4>
+            <ul>
+                <li>Node.js & Express</li>
+                <li>EJS (Embedded JavaScript Templates)</li>
+                <li>CSS Flexbox</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<%- include("partials/footer") %>
+</body>
+</html>

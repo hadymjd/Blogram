@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogram</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <%- include("partials/header.ejs") %>
+    <main class="container feed-container">
+    <h1>Feed</h1>
+
+    <% if (posts.length === 0) { %>
+        <div class="empty-state">
+            <p>No posts yet, want to create one?</p>
+            <a href="/create" class="btn-submit">Create My First Post</a>
+        </div>
+    <% } else { %>
+        <div class="posts-grid">
+            <% posts.forEach(post => { %>
+                <div class="post-card">
+                    <div>
+                        <h3><%= post.title %></h3>
+                        <span class="author-tag">By <%= name %></span>
+                        <p><%= post.content %></p>
+                    </div>
+
+                    <div class="post-actions">
+                        <a href="/edit/<%= post.id %>" class="btn-edit">Edit</a>
+                        
+                        <form action="/delete-post" method="POST" style="display:inline;">
+                            <input type="hidden" name="postId" value="<%= post.id %>">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</main>
+</body>
+<%- include("partials/footer.ejs") %>
+</html>
